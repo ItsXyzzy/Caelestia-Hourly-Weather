@@ -62,6 +62,7 @@ grep -qs "hourlyForecast" "$ROOT/services/Weather.qml" || missing+=("Weather.hou
 grep -qs "function formatTemp" "$ROOT/services/Weather.qml" || missing+=("Weather.formatTemp")
 grep -qs "twelveHourClock" "$ROOT/services/Weather.qml" || missing+=("Units.twelveHourClock")
 grep -qs "function percent" "$ROOT/utils/Strings.qml" || missing+=("Strings.percent")
+grep -qs "SystemClock" "$ROOT/services/Time.qml" || missing+=("the Time service (services/Time.qml)")
 { grep -qs "EmphasizedLarge" "$ROOT/components/Anim.qml" && grep -qs "SlowEffects" "$ROOT/components/Anim.qml"; } || missing+=("the EmphasizedLarge and SlowEffects animation types")
 [ -f "$ROOT/components/StyledClippingRect.qml" ] || missing+=("components/StyledClippingRect.qml")
 grep -rqs "Caelestia.I18n" "$ROOT/modules" "$ROOT/services" || missing+=("the Caelestia.I18n module")

@@ -6,11 +6,18 @@ An hourly forecast for the Weather tab of the [Caelestia](https://github.com/cae
 - A collapse button, and a choice of whether it starts collapsed or expanded
 - A one-line summary of the day, like "Cloudy now, rain from 15:00, high of 17°"
 - A graph scale that looks a few pages around the view, so it doesn't jump as you scroll
+- Detail cards with a short note under each value:
+  - Rain chance: the highest chance over the next 3 hours
+  - Humidity: Dry, Comfortable, Humid or Very humid
+  - Feels like: how many degrees colder or warmer it feels than the air
+  - Wind: the Beaufort name (Light breeze, Gale, ...), in mph when your temperature unit is °F
+- Stays current while the dashboard is open: the "Now" column, the summary and the date keep up with the clock between weather refreshes
 
 It uses the data the Weather tab already loads, so there are no extra requests.
 
 ## Screenshots
-![Hourly Weather 1](screenshots/weth_1.png)
+![Weather tab with the hourly forecast](screenshots/weth_2.png)
+
 ## Install
 
 ```bash
