@@ -320,7 +320,7 @@ Item {
             }
         }
 
-        StyledClippingRect {
+        ClipRect {
             id: hourlyCard
 
             Layout.fillWidth: true

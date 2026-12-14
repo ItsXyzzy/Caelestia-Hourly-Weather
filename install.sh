@@ -64,7 +64,7 @@ grep -qs "twelveHourClock" "$ROOT/services/Weather.qml" || missing+=("Units.twel
 grep -qs "function percent" "$ROOT/utils/Strings.qml" || missing+=("Strings.percent")
 grep -qs "SystemClock" "$ROOT/services/Time.qml" || missing+=("the Time service (services/Time.qml)")
 { grep -qs "EmphasizedLarge" "$ROOT/components/Anim.qml" && grep -qs "SlowEffects" "$ROOT/components/Anim.qml"; } || missing+=("the EmphasizedLarge and SlowEffects animation types")
-[ -f "$ROOT/components/StyledClippingRect.qml" ] || missing+=("components/StyledClippingRect.qml")
+[ -f "$ROOT/components/ClipRect.qml" ] || missing+=("components/ClipRect.qml")
 grep -rqs "Caelestia.I18n" "$ROOT/modules" "$ROOT/services" || missing+=("the Caelestia.I18n module")
 if [ "${#missing[@]}" -gt 0 ]; then
     echo "This needs a newer Caelestia. Missing:"
