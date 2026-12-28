@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import QtQuick.Shapes
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -162,7 +163,7 @@ Item {
                 StyledText {
                     text: Weather.city || Tr.tr("Loading...")
                     font: Tokens.font.body.builders.large.size(28).weight(Font.DemiBold).build()
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                 }
 
                 StyledText {
@@ -171,7 +172,7 @@ Item {
                         return new Date().toLocaleDateString(Qt.locale(), "dddd, MMMM d");
                     }
                     font: Tokens.font.body.small
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                 }
             }
 
@@ -186,14 +187,14 @@ Item {
                     icon: "wb_twilight"
                     label: Tr.tr("Sunrise")
                     value: Weather.sunrise
-                    colour: Colours.palette.m3tertiary
+                    colour: Colours.palette.tertiary
                 }
 
                 WeatherStat {
                     icon: "bedtime"
                     label: Tr.tr("Sunset")
                     value: Weather.sunset
-                    colour: Colours.palette.m3tertiary
+                    colour: Colours.palette.tertiary
                 }
             }
         }
@@ -203,7 +204,7 @@ Item {
             implicitHeight: bigInfoRow.implicitHeight + Tokens.padding.small
 
             radius: Tokens.rounding.extraLarge * 2
-            color: Colours.tPalette.m3surfaceContainer
+            color: Colours.tPalette.surfaceContainer
 
             RowLayout {
                 id: bigInfoRow
@@ -215,7 +216,7 @@ Item {
                     Layout.alignment: Qt.AlignVCenter
                     text: Weather.icon
                     fontStyle: Tokens.font.icon.builders.extraLarge.scale(3).build()
-                    color: Colours.palette.m3secondary
+                    color: Colours.palette.secondary
                     animate: true
                 }
 
@@ -226,14 +227,14 @@ Item {
                     StyledText {
                         text: Weather.temp
                         font: Tokens.font.body.builders.large.size(28 * 2).weight(Font.Medium).build()
-                        color: Colours.palette.m3primary
+                        color: Colours.palette.primary
                     }
 
                     StyledText {
                         Layout.leftMargin: Tokens.padding.extraSmall
                         text: Weather.description
                         font: Tokens.font.body.medium
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                     }
                 }
             }
@@ -248,7 +249,7 @@ Item {
             wrapMode: Text.WordWrap
             text: root.summary()
             font: Tokens.font.body.medium
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
         }
 
         RowLayout {
@@ -260,28 +261,28 @@ Item {
                 label: Tr.tr("Rain chance")
                 value: root.allHourly.length > 0 ? Strings.percent(root.rainChance()) : "--"
                 note: Tr.tr("Next %1 hours").arg(root.rainHours)
-                colour: Colours.palette.m3primary
+                colour: Colours.palette.primary
             }
             DetailCard {
                 icon: "water_drop"
                 label: Tr.tr("Humidity")
                 value: Weather.cc ? Strings.percent(Weather.humidity) : "--"
                 note: root.humidityNote()
-                colour: Colours.palette.m3secondary
+                colour: Colours.palette.secondary
             }
             DetailCard {
                 icon: "thermostat"
                 label: Tr.trCtx("Feels like", "apparent temperature")
                 value: Weather.feelsLike
                 note: root.feelsLikeNote()
-                colour: Colours.palette.m3primary
+                colour: Colours.palette.primary
             }
             DetailCard {
                 icon: "air"
                 label: Tr.tr("Wind")
                 value: root.windValue()
                 note: root.windNote()
-                colour: Colours.palette.m3tertiary
+                colour: Colours.palette.tertiary
             }
         }
 
@@ -297,7 +298,7 @@ Item {
                 Layout.fillWidth: true
                 text: Tr.tr("Hourly forecast")
                 font: Tokens.font.body.builders.medium.weight(Font.DemiBold).build()
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
             }
 
             IconButton {
@@ -329,7 +330,7 @@ Item {
             implicitHeight: root.hourlyExpanded ? hourStrip.implicitHeight + Tokens.padding.medium * 2 : 0
 
             radius: Math.min(Tokens.rounding.large, height / 2)
-            color: Colours.tPalette.m3surfaceContainer
+            color: Colours.tPalette.surfaceContainer
             opacity: Math.min(1, height / 12)
 
             Behavior on implicitHeight {
@@ -367,7 +368,7 @@ Item {
             visible: forecastRepeater.count > 0
             text: Tr.tr("7-day forecast")
             font: Tokens.font.body.builders.medium.weight(Font.DemiBold).build()
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
         }
 
         RowLayout {
@@ -389,7 +390,7 @@ Item {
                     implicitHeight: forecastItemColumn.implicitHeight + Tokens.padding.medium * 2
 
                     radius: Tokens.rounding.large
-                    color: Colours.tPalette.m3surfaceContainer
+                    color: Colours.tPalette.surfaceContainer
 
                     ColumnLayout {
                         id: forecastItemColumn
@@ -401,7 +402,7 @@ Item {
                             Layout.alignment: Qt.AlignHCenter
                             text: forecastItem.index === 0 ? Tr.trCtx("Today", "forecast column") : new Date(forecastItem.modelData.date).toLocaleDateString(Qt.locale(), "ddd")
                             font: Tokens.font.body.builders.medium.weight(Font.DemiBold).build()
-                            color: Colours.palette.m3primary
+                            color: Colours.palette.primary
                         }
 
                         StyledText {
@@ -410,14 +411,14 @@ Item {
                             text: new Date(forecastItem.modelData.date).toLocaleDateString(Qt.locale(), "MMM d")
                             font: Tokens.font.body.small
                             opacity: 0.7
-                            color: Colours.palette.m3onSurfaceVariant
+                            color: Colours.palette.onSurfaceVariant
                         }
 
                         MaterialIcon {
                             Layout.alignment: Qt.AlignHCenter
                             text: forecastItem.modelData.icon
                             fontStyle: Tokens.font.icon.extraLarge
-                            color: Colours.palette.m3secondary
+                            color: Colours.palette.secondary
                         }
 
                         StyledText {
@@ -428,7 +429,7 @@ Item {
                                 return Tr.trCtx("%1 / %2", "min/max temperature").arg(min).arg(max);
                             }
                             font: Tokens.font.body.builders.small.weight(Font.DemiBold).build()
-                            color: Colours.palette.m3tertiary
+                            color: Colours.palette.tertiary
                         }
                     }
                 }
@@ -601,11 +602,11 @@ Item {
 
                             GradientStop {
                                 position: 0
-                                color: Qt.alpha(Colours.palette.m3primary, 0.28)
+                                color: Qt.alpha(Colours.palette.primary, 0.28)
                             }
                             GradientStop {
                                 position: 1
-                                color: Qt.alpha(Colours.palette.m3primary, 0)
+                                color: Qt.alpha(Colours.palette.primary, 0)
                             }
                         }
 
@@ -621,7 +622,7 @@ Item {
 
                     ShapePath {
                         strokeWidth: 3
-                        strokeColor: Colours.palette.m3primary
+                        strokeColor: Colours.palette.primary
                         fillColor: "transparent"
                         capStyle: ShapePath.RoundCap
                         joinStyle: ShapePath.RoundJoin
@@ -654,7 +655,7 @@ Item {
                             implicitWidth: dot.isExtreme ? 12 : 8
                             implicitHeight: implicitWidth
                             radius: Tokens.rounding.full
-                            color: dot.isNow ? Colours.palette.m3tertiary : Colours.palette.m3primary
+                            color: dot.isNow ? Colours.palette.tertiary : Colours.palette.primary
                         }
 
                         StyledText {
@@ -662,7 +663,7 @@ Item {
                             y: -height - 8
                             text: Weather.formatTemp(dot.entry?.tempC, true)
                             font: Tokens.font.body.builders.small.weight(Font.DemiBold).build()
-                            color: dot.isNow ? Colours.palette.m3tertiary : Colours.palette.m3onSurface
+                            color: dot.isNow ? Colours.palette.tertiary : Colours.palette.onSurface
                         }
                     }
                 }
@@ -732,14 +733,14 @@ Item {
             Layout.alignment: Qt.AlignHCenter
             text: cell.label
             font: Tokens.font.body.builders.small.weight(cell.now || cell.midnight ? Font.DemiBold : Font.Normal).build()
-            color: cell.now ? Colours.palette.m3tertiary : (cell.midnight ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant)
+            color: cell.now ? Colours.palette.tertiary : (cell.midnight ? Colours.palette.primary : Colours.palette.onSurfaceVariant)
         }
 
         MaterialIcon {
             Layout.alignment: Qt.AlignHCenter
             text: cell.icon
             fontStyle: Tokens.font.icon.large
-            color: Colours.palette.m3secondary
+            color: Colours.palette.secondary
         }
 
         // Hidden under 20%, but keeps its space so columns don't shift.
@@ -748,7 +749,7 @@ Item {
             implicitWidth: rainLabel.implicitWidth + Tokens.padding.small * 2
             implicitHeight: rainLabel.implicitHeight + Tokens.padding.extraSmall * 2
             radius: Tokens.rounding.full
-            color: Qt.alpha(Colours.palette.m3secondary, 0.1 + 0.3 * (cell.precip / 100))
+            color: Qt.alpha(Colours.palette.secondary, 0.1 + 0.3 * (cell.precip / 100))
             opacity: cell.precip >= 20 ? 1 : 0
 
             StyledText {
@@ -757,7 +758,7 @@ Item {
                 anchors.centerIn: parent
                 text: Strings.percent(cell.precip)
                 font: Tokens.font.body.builders.small.weight(Font.DemiBold).build()
-                color: Colours.palette.m3secondary
+                color: Colours.palette.secondary
             }
         }
     }
@@ -774,7 +775,7 @@ Item {
         implicitWidth: 36
         implicitHeight: 36
         radius: Tokens.rounding.full
-        color: Colours.tPalette.m3surfaceContainerHigh
+        color: Colours.tPalette.surfaceContainerHigh
         opacity: shown ? (active ? 1 : 0.38) : 0
 
         Behavior on opacity {
@@ -786,14 +787,14 @@ Item {
         StateLayer {
             radius: Tokens.rounding.full
             disabled: !arrow.active || !arrow.shown
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             onClicked: arrow.clicked()
         }
 
         MaterialIcon {
             anchors.centerIn: parent
             text: arrow.icon
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             fontStyle: Tokens.font.icon.medium
         }
     }
@@ -811,7 +812,7 @@ Item {
         Layout.preferredWidth: 1
         Layout.preferredHeight: Math.max(60, content.implicitHeight + Tokens.padding.medium * 2)
         radius: Tokens.rounding.medium
-        color: Colours.tPalette.m3surfaceContainer
+        color: Colours.tPalette.surfaceContainer
 
         Row {
             id: content
@@ -872,12 +873,12 @@ Item {
             StyledText {
                 text: weatherStat.label
                 font: Tokens.font.body.small
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
             }
             StyledText {
                 text: weatherStat.value
                 font: Tokens.font.body.builders.small.weight(Font.DemiBold).build()
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
             }
         }
     }
